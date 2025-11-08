@@ -1,0 +1,177 @@
+/* ===== Root Layout (full screen, centered) ===== */
+.userlogin-root {
+  position: fixed;            /* ensures it covers the viewport */
+  inset: 0;                   /* shorthand for top/right/bottom/left: 0 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f3f4fc;
+ /* background-image: url('https://static.vecteezy.com/system/resources/previews/007/164/537/non_2x/fingerprint-identity-sensor-data-protection-system-podium-hologram-blue-light-and-concept-free-vector.jpg'); */
+       /* page background outside the card */
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;              /* ensures it’s above any navbar/sidebar */
+}
+
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+/* ===== Two-panel container ===== */
+.login-wrapper {
+  display: flex;
+  width: 75%;
+  max-width: 800px;
+  min-height: 60vh;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+  background: #fff;
+  /* margin-left: 700px; */
+}
+
+/* ===== LEFT PANEL (image) ===== */
+.left-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 2rem;
+  color: #fff;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+.left-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('./scott-graham-5fNmWej4tAA-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.left-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 100%);
+  z-index: 1;
+}
+
+.left-panel .brand,
+.left-panel .slogan {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.brand { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; }
+.slogan { font-size: 0.95rem; opacity: 0.9; }
+
+/* ===== RIGHT PANEL (login form) ===== */
+.card-panel {
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  z-index: 2;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  color: #222;
+  background: transparent;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: #222;
+}
+
+/* Inputs and buttons */
+.field { margin-bottom: 1.25rem; }
+
+
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0d47a1, #1976d2) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.72rem;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(25,118,210,0.2);
+}
+
+/* links */
+.link-btn {
+  background: none;
+  border: none;
+  color: #1976d2;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.register {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .login-wrapper {
+    flex-direction: column-reverse;
+    width: 95%;
+    min-height: auto;
+  }
+
+  .left-panel {
+    width: 100%;
+    min-height: 220px;
+    padding: 1.25rem;
+  }
+
+  .left-panel::before { opacity: 0.8; }
+  .card-panel { padding: 2rem 1rem; }
+  .brand { font-size: 1.25rem; }
+}
+
+/* subtle hover effect on image */
+.left-panel:hover::before { opacity: 0.7; }
+
+h1{
+  font-size: medium;
+  font-weight: 400;
+  
+}
+h1::after { content: ""; display: block; width: 300px; height: 2px; margin-top: 0.3rem; background: linear-gradient(100deg, #f7f7fe, #ff8800); border-radius: 3px; }

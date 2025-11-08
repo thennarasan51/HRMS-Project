@@ -1,0 +1,220 @@
+Background & Page Layout
+.user-reg-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex; /* ✅ change this */
+  justify-content: center;
+  align-items: center;
+  padding: 5% 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  background: #f0f4f8; /* light neutral background */
+   width: 100%;
+  height: 100vh;
+  color: #333;
+  justify-content: center;
+align-items: center;
+}
+
+/* Hide navbar and sidebar only on the registration page */
+.user-reg-page nav,
+.user-reg-page .navbar,
+.user-reg-page aside,
+.user-reg-page .sidebar {
+  display: none !important;
+}
+
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('./pexels-shkrabaanthony-5816299.jpg') center/cover no-repeat;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+/* Page Title */
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  z-index: 1;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Card */
+.form-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 1100px;
+  width: 95%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+   grid-template-columns: repeat(3, 3fr); /* 3 columns */
+}
+
+.form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Grid Layout: 3 Columns */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 3fr); /* 3 columns */
+  gap: 1.8rem 1rem; /* row gap 1.8rem, column gap 2rem */
+}
+
+/* Column internal spacing */
+.form-column {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Label Styling */
+label {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Inputs, Dropdowns & Passwords */
+input,
+.p-inputtext,
+.p-dropdown,
+
+.p-inputnumber {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  font-size: 1rem;
+  transition: 0.2s all ease-in-out;
+}
+
+input:focus,
+.p-inputtext:focus,
+.p-dropdown:focus,
+.p-password:focus,
+.p-inputnumber:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Radio Buttons */
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+}
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Toggle Section */
+.toggle-section {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+
+
+/* Responsive Adjustments */
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-card {
+    padding: 2rem;
+  }
+}
+.form-row {
+  grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Main Form Grid: 3x3 Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+  grid-template-rows: repeat(3, auto);   /* 3 rows (auto height based on content) */
+  gap: 1.8rem 2.5rem; /* vertical and horizontal spacing */
+  width: 100%;
+}
+
+/* Each Form Field (Input, Dropdown, etc.) */
+.form-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label Styling */
+label {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Inputs, Dropdowns & Passwords */
+input,
+.p-inputtext,
+.p-dropdown,
+.p-password,
+.p-inputnumber {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  font-size: 1rem;
+  transition: 0.2s all ease-in-out;
+}
+
+input:focus,
+.p-inputtext:focus,
+.p-dropdown:focus,
+.p-password:focus,
+.p-inputnumber:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Responsive Adjustments */
+
+/* Tablet (2x layout) */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (1x layout) */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

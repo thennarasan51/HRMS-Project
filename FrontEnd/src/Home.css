@@ -1,0 +1,252 @@
+/* ======== GLOBAL STYLES ======== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* prevent body scroll */
+}
+
+
+:root {
+  --primary-gradient: linear-gradient(to right, #080826, #20049b, #080826);
+  --card-bg: linear-gradient(to right, #f6f5f982, #f6f5f982, #f6f5f982);
+  --btn-bg: #ffffff;
+  --btn-hover-bg: linear-gradient(to right, #20049b, #080826, #20049b);
+  --primary-color: #20049b;
+  --text-color: #0d0d0d;
+  --icon-color: #030318;
+  --title-color: #030368;
+}
+
+/* ======== DASHBOARD CONTAINER ======== */
+.dashboard-container {
+  padding: 1rem;
+  background: linear-gradient(to bottom right, #ffffff, #ffffff);
+  min-height: 100vh;
+  font-family: "Poppins", Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* ======== TITLE ======== */
+.dashboard-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: var(--title-color);
+  font-weight: 800;
+  letter-spacing: 1px;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(to right, #080826, #20049b, #080826);
+  margin: 0.5rem auto 0;
+  border-radius: 5px;
+}
+
+/* ======== DASHBOARD GRID ======== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+/* ======== ADD SPACE BETWEEN THE SECTIONS ======== */
+.dashboard-grid + .dashboard-grid {
+  margin-top: 2rem; /* Adjust this value for desired space */
+}
+
+/* ======== DASHBOARD CARD ======== */
+.dashboard-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  color: var(--text-color);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 6px 20px rgba(32, 4, 155, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-size: 1.50rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Hover animation */
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(32, 4, 155, 0.6);
+}
+
+/* Shine effect on hover */
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.1)
+  );
+  transition: left 0.6s ease;
+}
+
+.dashboard-card:hover::after {
+  left: 100%;
+}
+
+/* ======== ICON INSIDE CARD ======== */
+.card-icon {
+  font-size: 1.5rem;
+  color: var(--icon-color);
+  margin-bottom: 0.75rem;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.949));
+  transition: transform 0.3s ease;
+}
+
+.card-icon:hover {
+  transform: scale(1.1);
+}
+
+/* ======== PRIME BUTTON CUSTOMIZATION ======== */
+.dashboard-btn {
+  background: var(--btn-bg) !important;
+  color: var(--primary-gradient) !important;
+  border: none !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem !important;
+  border-radius: 6px !important;
+  font-size: 0.9rem !important;
+  box-shadow: 0 4px 10px rgba(32, 4, 155, 0.3);
+  cursor: pointer;
+}
+
+/* Hover effect */
+.dashboard-btn:hover {
+  background: var(--btn-hover-bg) !important;
+  box-shadow: 0 6px 15px rgba(32, 4, 155, 0.5);
+  transform: translateY(-2px);
+  color: #e2e2ff !important;
+}
+
+.dashboard-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(32, 4, 155, 0.4);
+}
+
+.dashboard-btn:focus {
+  outline: 2px solid var(--primary-gradient);
+  box-shadow: 0 0 10px rgba(32, 4, 155, 0.4);
+}
+
+/* Icon inside button */
+.dashboard-btn .pi {
+  font-size: 0.95rem;
+  transition: transform 0.3s ease;
+}
+
+/* Arrow animation on hover */
+.dashboard-btn:hover .pi {
+  transform: translateX(4px);
+}
+
+/* Outlined button style */
+.dashboard-btn.outlined {
+  background: transparent !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  font-weight: 200;
+}
+
+.dashboard-btn.outlined:hover {
+  background: var(--btn-hover-bg) !important;
+  border-color: transparent !important;
+}
+
+/* ======== RESPONSIVE DESIGN ======== */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-btn {
+    font-size: 0.85rem !important; /* Smaller text size for buttons */
+  }
+}
+
+.dashboard-slider {
+  display: flex;
+  transition: transform 0.5s ease;
+  width: 200%; /* 2 dashboards side by side */
+}
+
+.dashboard-slider.master {
+  transform: translateX(0);
+}
+
+.dashboard-slider.employee {
+  transform: translateX(-50%);
+}
+
+/* Each dashboard takes full viewport width */
+.dashboard-container {
+  width: 50%; /* Half of the slider width */
+  box-sizing: border-box;
+  padding: 2rem;
+}
+
+/* Toggle button position */
+.dashboard-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px 0 0 4px;
+  z-index: 1000;
+  transform: translateY(-50%);
+}
+
+
+.dashboard-slider.master {
+  transform: translateX(0);
+}
+
+.dashboard-slider.employee {
+  transform: translateX(-50%);
+}
+
+.dashboard-container {
+  width: 50%;
+  height: 150%; /* full viewport height */
+  box-sizing: border-box;
+  padding: 5rem;
+  overflow-y: hidden; /* scroll inside card if content exceeds */
+}
+  
+.count-text {
+  font-size: 1.50rem;
+  font-weight: 1000;
+  color: #2107a3;
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+

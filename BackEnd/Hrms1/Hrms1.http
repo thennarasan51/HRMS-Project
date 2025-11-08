@@ -1,0 +1,6 @@
+@Hrms1_HostAddress = http://localhost:5130
+
+GET {{Hrms1_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
